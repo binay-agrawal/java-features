@@ -1,6 +1,14 @@
 import java.util.random.RandomGenerator;
 import java.util.random.RandomGeneratorFactory;
 
+/**
+ * Demonstrates Java's common random-number generator interface and factories.
+ *
+ * Calling code can use {@link RandomGenerator} without depending on a
+ * particular algorithm. A {@link RandomGeneratorFactory} can select a named
+ * algorithm and create a generator with a seed when reproducible output is
+ * needed.
+ */
 class Main {
     public static void main(String[] args) {
         // Code can use the common interface without depending on one algorithm.

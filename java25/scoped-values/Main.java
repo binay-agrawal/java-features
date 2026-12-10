@@ -1,3 +1,10 @@
+/**
+ * Demonstrates a scoped value carrying immutable context through method calls.
+ *
+ * A binding created with {@code ScopedValue.where(...)} is available to the
+ * operation and its callees, then ends when that operation returns. Unlike a
+ * mutable thread-local, the scoped value is not set and cleared manually.
+ */
 class Main {
     // A scoped value carries immutable context through a bounded call chain.
     private static final ScopedValue<String> USER = ScopedValue.newInstance();

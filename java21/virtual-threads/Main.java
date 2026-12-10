@@ -1,6 +1,13 @@
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
+/**
+ * Demonstrates starting one virtual thread per task with the JDK executor API.
+ *
+ * Virtual threads are lightweight threads managed by the Java runtime and
+ * work well for tasks that spend time waiting. The example submits two tasks
+ * and checks that each task runs on a virtual thread.
+ */
 class Main {
     public static void main(String[] args) throws Exception {
         // This executor starts a lightweight virtual thread for each submitted task.

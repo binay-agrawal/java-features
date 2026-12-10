@@ -1,23 +1,26 @@
 # Java Features
 
-Small, standalone examples of features introduced in Java 21 and Java 25. Each
-feature lives in its own directory and is an independent Gradle application,
-so you can run it without building the other examples.
+Small, standalone examples of features introduced in Java 17, Java 21, and
+Java 25. Each feature lives in its own directory and is an independent Gradle
+application, so you can run it without building the other examples.
 
 ## Requirements
 
-- JDK 25 or newer to build and run all examples with Gradle.
+- JDK 25 or newer to build all examples with Gradle.
+- JDK 17 or newer to run Java 17 examples; JDK 21 or newer for Java 21
+  examples; JDK 25 or newer for Java 25 examples.
 - No separate Gradle installation is needed; use the included Gradle Wrapper.
 
 Each example compiles against the Java release matching its directory. The
-Java 21 examples use `--release 21`, and the Java 25 examples use `--release
-25`.
+Java 17 examples use `--release 17`, Java 21 examples use `--release 21`, and
+Java 25 examples use `--release 25`.
 
 ## Run examples
 
 From the repository root, run an individual example:
 
 ```powershell
+.\gradlew.bat :java17-sealed-classes:run
 .\gradlew.bat :java21-sequenced-collections:run
 .\gradlew.bat :java25-compact-source-files:run
 ```
@@ -30,9 +33,21 @@ example. To compile and test every example, run:
 ```
 
 In IntelliJ IDEA, open the repository as a Gradle project, set the Gradle JVM
-to JDK 25, then run an example's `run` task from the Gradle tool window.
+to JDK 25 to build all examples (or JDK 17 when only running Java 17 examples),
+then run an example's `run` task from the Gradle tool window.
 
 ## Examples
+
+### Java 17
+
+See [Java 17 examples](java17/README.md) for run commands and feature notes.
+
+| Feature | Example |
+| --- | --- |
+| Sealed Classes | `:java17-sealed-classes:run` - [guide](java17/sealed-classes/README.md) |
+| Pattern Matching for `instanceof` | `:java17-pattern-matching-instanceof:run` - [guide](java17/pattern-matching-instanceof/README.md) |
+| Records | `:java17-records:run` - [guide](java17/records/README.md) |
+| Random Generator API | `:java17-random-generator:run` - [guide](java17/random-generator/README.md) |
 
 ### Java 21
 

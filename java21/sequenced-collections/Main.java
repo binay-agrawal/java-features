@@ -1,7 +1,7 @@
 import java.util.LinkedHashMap;
 import java.util.SequencedMap;
 
-// SequencedMap adds first/last and reversed views to insertion-ordered maps.
+// SequencedMap standardizes first/last access and a reversed view for ordered maps.
 class Main {
     public static void main(String[] args) {
         SequencedMap<String, Integer> scores = new LinkedHashMap<>();
@@ -11,6 +11,7 @@ class Main {
 
         System.out.println("First: " + scores.firstEntry());
         System.out.println("Last: " + scores.lastEntry());
+        // reversed() presents the same entries in the opposite encounter order.
         System.out.println("Reverse order: " + scores.reversed());
     }
 }

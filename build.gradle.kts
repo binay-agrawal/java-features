@@ -10,7 +10,11 @@ subprojects {
     apply(plugin = "java")
     apply(plugin = "application")
 
-    val featureJavaVersion = if (project.name.startsWith("java21-")) 21 else 25
+    val featureJavaVersion = when {
+        project.name.startsWith("java17-") -> 17
+        project.name.startsWith("java21-") -> 21
+        else -> 25
+    }
 
     extensions.configure<SourceSetContainer> {
         named("main") {

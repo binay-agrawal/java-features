@@ -1,4 +1,4 @@
-// A sealed hierarchy lets the compiler check that every shape is handled.
+// Type patterns in switch bind each matched shape; the sealed hierarchy enables exhaustiveness checks.
 class Main {
     sealed interface Shape permits Circle, Rectangle {}
     record Circle(double radius) implements Shape {}
@@ -7,6 +7,7 @@ class Main {
     static double area(Shape shape) {
         return switch (shape) {
             case Circle circle -> Math.PI * circle.radius() * circle.radius();
+            // A when guard refines a type pattern for the square-specific case.
             case Rectangle rectangle when rectangle.width() == rectangle.height()
                     -> Math.pow(rectangle.width(), 2);
             case Rectangle rectangle -> rectangle.width() * rectangle.height();

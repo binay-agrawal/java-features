@@ -3,6 +3,7 @@ import java.util.concurrent.Future;
 
 class Main {
     public static void main(String[] args) throws Exception {
+        // This executor starts a lightweight virtual thread for each submitted task.
         try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
             Future<String> first = executor.submit(Main::describeCurrentThread);
             Future<String> second = executor.submit(Main::describeCurrentThread);

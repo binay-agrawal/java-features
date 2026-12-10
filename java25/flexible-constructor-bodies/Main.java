@@ -13,7 +13,7 @@ class Main {
 
     static class NamedResource extends Resource {
         NamedResource(String name) {
-            // Validate first; this statement does not access this or super.
+            // Flexible constructor bodies allow safe argument checks before the superclass call.
             if (name == null || name.isBlank()) {
                 throw new IllegalArgumentException("name must not be blank");
             }

@@ -1,3 +1,4 @@
+// Importing a module makes its exported packages available without package imports.
 import module java.base;
 
 class Main {

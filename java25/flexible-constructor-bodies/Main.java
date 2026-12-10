@@ -1,13 +1,13 @@
 /**
- * Demonstrates statements that validate constructor arguments before
- * delegating to a superclass constructor.
+ * Flexible constructor bodies allow restricted statements before an explicit
+ * {@code this(...)} or {@code super(...)} invocation.
  *
- * The early statement uses only the constructor parameter; it does not access
- * the not-yet-initialized object. The explicit {@code super} call then
- * initializes the inherited state with the validated value.
+ * This enables validation and preparation before constructor delegation,
+ * while rules prevent access to the object while it is not yet initialized.
+ * The explicit constructor invocation still runs before the remainder of the
+ * constructor body.
  */
 class Main {
-    /** Stores the name initialized by a constructor in the inheritance chain. */
     static class Resource {
         private final String name;
 
@@ -20,10 +20,9 @@ class Main {
         }
     }
 
-    /** Validates its input before passing it to {@link Resource}'s constructor. */
     static class NamedResource extends Resource {
         NamedResource(String name) {
-            // Flexible constructor bodies allow safe argument checks before the superclass call.
+            // Constructor parameters can be checked before invoking the superclass constructor.
             if (name == null || name.isBlank()) {
                 throw new IllegalArgumentException("name must not be blank");
             }

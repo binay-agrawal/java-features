@@ -1,13 +1,13 @@
 import java.util.LinkedHashMap;
 import java.util.SequencedMap;
 
-// SequencedMap standardizes first/last access and a reversed view for ordered maps.
 /**
- * Demonstrates the sequenced-collection API with an insertion-ordered map.
+ * Sequenced collections represent collections with a defined encounter order.
  *
- * {@code SequencedMap} provides consistent access to the first and last
- * mappings, as well as a reversed view, without manually converting or
- * reordering the collection.
+ * The {@code SequencedCollection}, {@code SequencedSet}, and
+ * {@code SequencedMap} interfaces provide consistent first/last operations
+ * and reversed views. Reversing produces a view in the opposite encounter
+ * order rather than requiring a separately reordered copy.
  */
 class Main {
     public static void main(String[] args) {
@@ -18,7 +18,7 @@ class Main {
 
         System.out.println("First: " + scores.firstEntry());
         System.out.println("Last: " + scores.lastEntry());
-        // reversed() presents the same entries in the opposite encounter order.
+        // The reversed view exposes the map's entries in the opposite order.
         System.out.println("Reverse order: " + scores.reversed());
     }
 }

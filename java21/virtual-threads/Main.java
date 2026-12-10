@@ -2,15 +2,16 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
 /**
- * Demonstrates starting one virtual thread per task with the JDK executor API.
+ * Virtual threads are lightweight threads implemented by the Java runtime.
  *
- * Virtual threads are lightweight threads managed by the Java runtime and
- * work well for tasks that spend time waiting. The example submits two tasks
- * and checks that each task runs on a virtual thread.
+ * They support high-throughput, thread-per-task designs, especially for
+ * workloads that spend much of their time waiting. They are not intended to
+ * make CPU-bound work execute faster, and do not replace platform threads for
+ * every use case.
  */
 class Main {
     public static void main(String[] args) throws Exception {
-        // This executor starts a lightweight virtual thread for each submitted task.
+        // This executor creates a virtual thread for each submitted task.
         try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
             Future<String> first = executor.submit(Main::describeCurrentThread);
             Future<String> second = executor.submit(Main::describeCurrentThread);
@@ -21,7 +22,7 @@ class Main {
     }
 
     private static String describeCurrentThread() {
-        // isVirtual() makes it clear these tasks are not platform threads.
+        // isVirtual() distinguishes virtual threads from platform threads.
         return Thread.currentThread() + " (virtual: "
                 + Thread.currentThread().isVirtual() + ")";
     }

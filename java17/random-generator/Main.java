@@ -2,19 +2,19 @@ import java.util.random.RandomGenerator;
 import java.util.random.RandomGeneratorFactory;
 
 /**
- * Demonstrates Java's common random-number generator interface and factories.
+ * Java's {@code java.util.random} API defines a common {@link RandomGenerator}
+ * interface for random-number algorithms.
  *
- * Calling code can use {@link RandomGenerator} without depending on a
- * particular algorithm. A {@link RandomGeneratorFactory} can select a named
- * algorithm and create a generator with a seed when reproducible output is
- * needed.
+ * Algorithms can be selected independently of code that consumes random
+ * values. {@link RandomGeneratorFactory} provides access to named algorithms
+ * and can create seeded generators for reproducible sequences.
  */
 class Main {
     public static void main(String[] args) {
-        // Code can use the common interface without depending on one algorithm.
+        // The interface separates random-value generation from its algorithm.
         RandomGenerator random = RandomGenerator.getDefault();
 
-        // A factory selects a specific algorithm; the seed makes its sequence reproducible.
+        // A fixed seed reproduces the same sequence from the selected algorithm.
         RandomGenerator seeded = RandomGeneratorFactory
                 .of("L64X128MixRandom")
                 .create(42);

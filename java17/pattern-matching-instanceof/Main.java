@@ -1,16 +1,16 @@
 /**
- * Demonstrates pattern matching for {@code instanceof}.
+ * Pattern matching for {@code instanceof} combines a type test with binding
+ * the matched value to a variable of that type.
  *
- * The type test both verifies that the value is a {@link String} and declares
- * a correctly typed pattern variable. The variable is available only on the
- * branch where the match succeeds, including in the right side of the
- * short-circuiting {@code &&} condition.
+ * The pattern variable is flow-scoped: it is available only where Java can
+ * determine that the type test succeeded. This includes the right operand of
+ * {@code &&}, which is evaluated only when the left operand is true.
  */
 class Main {
     public static void main(String[] args) {
         Object value = "Java 17";
 
-        // The type check and cast happen together; text is in scope on the true path.
+        // The type test and variable binding happen together.
         if (value instanceof String text && !text.isBlank()) {
             System.out.println("Text length: " + text.length());
         }

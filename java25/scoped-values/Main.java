@@ -1,23 +1,25 @@
 /**
- * Demonstrates a scoped value carrying immutable context through method calls.
+ * Scoped values provide a way to share immutable data with callees for a
+ * bounded execution period.
  *
- * A binding created with {@code ScopedValue.where(...)} is available to the
- * operation and its callees, then ends when that operation returns. Unlike a
- * mutable thread-local, the scoped value is not set and cleared manually.
+ * Bindings are established for a defined dynamic scope and are automatically
+ * unavailable after that scope ends. This one-way sharing model is an
+ * alternative to mutable thread-local state and integrates with structured
+ * concurrency.
  */
 class Main {
-    // A scoped value carries immutable context through a bounded call chain.
+    // ScopedValue represents an immutable value that can be bound for a scope.
     private static final ScopedValue<String> USER = ScopedValue.newInstance();
 
     public static void main(String[] args) {
         System.out.println("Bound before request: " + USER.isBound());
-        // The binding is active only while this operation and its callees run.
+        // where() establishes the value for the duration of the scoped operation.
         ScopedValue.where(USER, "Ada").run(Main::handleRequest);
         System.out.println("Bound after request: " + USER.isBound());
     }
 
     private static void handleRequest() {
-        // The called method reads the value without receiving it as an argument.
+        // get() reads the value while its binding is in scope.
         System.out.println("Handling request for " + USER.get());
     }
 }

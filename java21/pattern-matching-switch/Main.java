@@ -1,25 +1,22 @@
-// Type patterns in switch bind each matched shape; the sealed hierarchy enables exhaustiveness checks.
 /**
- * Demonstrates pattern matching and guarded cases in a switch expression.
+ * Pattern matching for {@code switch} lets case labels match values by type
+ * and bind the matched value to a variable.
  *
- * Each case tests a shape's runtime type and binds it to a typed variable. The
- * {@code when} guard distinguishes squares from other rectangles, while the
- * sealed hierarchy lets the compiler verify that all shape types are covered.
+ * A {@code when} guard adds a boolean condition to a pattern. Switch
+ * expressions over sealed hierarchies can be checked for exhaustiveness, so
+ * the compiler can ensure every permitted subtype is handled.
  */
 class Main {
-    /** Closing the hierarchy allows the switch expression to be exhaustive. */
+    /** Sealed hierarchies provide a finite set of alternatives for exhaustiveness checks. */
     sealed interface Shape permits Circle, Rectangle {}
 
-    /** Circle case data used by the pattern-matching switch. */
     record Circle(double radius) implements Shape {}
-
-    /** Rectangle case data, also used to demonstrate a guarded square case. */
     record Rectangle(double width, double height) implements Shape {}
 
     static double area(Shape shape) {
         return switch (shape) {
             case Circle circle -> Math.PI * circle.radius() * circle.radius();
-            // A when guard refines a type pattern for the square-specific case.
+            // A guard refines a pattern by adding a condition to its match.
             case Rectangle rectangle when rectangle.width() == rectangle.height()
                     -> Math.pow(rectangle.width(), 2);
             case Rectangle rectangle -> rectangle.width() * rectangle.height();

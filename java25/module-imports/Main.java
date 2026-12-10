@@ -1,11 +1,12 @@
-// Importing a module makes its exported packages available without package imports.
 import module java.base;
 
 /**
- * Demonstrates importing all exported packages from a named module.
+ * A module import brings the public types from a module's exported packages
+ * into scope.
  *
- * The module import makes public types from {@code java.base}, including
- * {@code List}, available without individual package import statements.
+ * The {@code import module} declaration can replace multiple individual type
+ * imports when an application uses types from many packages in the same
+ * module. It does not expose types that the module does not export.
  */
 class Main {
     public static void main(String[] args) {

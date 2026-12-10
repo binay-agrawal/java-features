@@ -1,11 +1,12 @@
-// A compact source file lets a simple program omit its class and use an instance main.
 /**
- * Demonstrates a compact source file with an instance {@code main} method.
+ * Compact source files allow a Java program to omit an explicit class
+ * declaration.
  *
- * Java provides the enclosing class implicitly, so this beginner-friendly
- * entry point needs no explicit class declaration or {@code static} modifier.
+ * The compiler supplies an implicitly declared class, and an instance
+ * {@code main} method can serve as the entry point without a {@code static}
+ * modifier. The feature also provides convenient access to basic console I/O.
  */
 void main() {
-    // IO is implicitly available in compact source files for simple console examples.
+    // Compact source files make the IO helper available without an import.
     IO.println("Hello from a compact source file.");
 }

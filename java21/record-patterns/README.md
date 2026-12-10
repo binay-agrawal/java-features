@@ -4,8 +4,8 @@ Record patterns destructure a record into its components while testing its
 type. Nested patterns let the same operation match components of another
 record.
 
-Run from the repository root:
+Run from the repository root with JDK 25 or newer:
 
 ```powershell
-java --source 21 java21\record-patterns\Main.java
+.\gradlew.bat :java21-record-patterns:run
 ```

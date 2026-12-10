@@ -7,6 +7,8 @@ examples. Keep that learning-first structure when making changes.
 
 - `java21/<feature>/Main.java` and its `README.md` contain one Java 21 example.
 - `java25/<feature>/Main.java` and its `README.md` contain one Java 25 example.
+- `settings.gradle` includes each feature directory as an independent Gradle
+  application, and `build.gradle` configures the matching Java release.
 - Each feature directory must run on its own; don't add dependencies between
   feature examples.
 - Use the smallest complete example that demonstrates the feature.
@@ -20,4 +22,4 @@ examples. Keep that learning-first structure when making changes.
   behavior.
 - Update the relevant feature README and the root feature index when adding or
   renaming an example.
-- Include a runnable command in every feature README.
+- Include the Gradle `run` task command in every feature README.

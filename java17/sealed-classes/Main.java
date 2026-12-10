@@ -5,6 +5,10 @@
  * The {@code permits} clause names the allowed direct subtypes. Each subtype
  * must then declare whether inheritance stops there ({@code final}), continues
  * through another sealed type, or is unrestricted ({@code non-sealed}).
+ *
+ * A typical use case is a domain model with a fixed set of variants, such as
+ * payment methods or syntax-tree nodes, where APIs should reject unknown
+ * implementations and switches can handle every permitted variant.
  */
 class Main {
     /** A sealed interface lists its permitted direct implementations. */

@@ -8,6 +8,10 @@ import java.util.random.RandomGeneratorFactory;
  * Algorithms can be selected independently of code that consumes random
  * values. {@link RandomGeneratorFactory} provides access to named algorithms
  * and can create seeded generators for reproducible sequences.
+ *
+ * The API is useful for simulations, randomized testing, and games: callers
+ * can inject or select an algorithm, while a fixed seed makes a failing
+ * randomized test repeatable.
  */
 class Main {
     public static void main(String[] args) {

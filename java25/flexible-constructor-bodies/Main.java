@@ -6,6 +6,10 @@
  * while rules prevent access to the object while it is not yet initialized.
  * The explicit constructor invocation still runs before the remainder of the
  * constructor body.
+ *
+ * A practical use case is validating or normalizing constructor arguments
+ * before passing them to a superclass, so invalid input is rejected before
+ * inherited state is initialized.
  */
 class Main {
     static class Resource {

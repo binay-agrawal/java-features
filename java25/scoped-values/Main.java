@@ -6,6 +6,10 @@
  * unavailable after that scope ends. This one-way sharing model is an
  * alternative to mutable thread-local state and integrates with structured
  * concurrency.
+ *
+ * Scoped values are useful for request context such as a user identity,
+ * locale, or trace identifier that many methods need to read during one
+ * operation without threading the value through every method parameter.
  */
 class Main {
     // ScopedValue represents an immutable value that can be bound for a scope.

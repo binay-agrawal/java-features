@@ -5,6 +5,10 @@
  * Nested record patterns compose this operation for records containing other
  * records, and can be used in pattern-matching {@code instanceof} expressions
  * and {@code switch} labels.
+ *
+ * A common use case is extracting fields from structured values, such as
+ * coordinates, syntax trees, or nested event records, while dispatching on
+ * their shape.
  */
 class Main {
     record Point(int x, int y) {}

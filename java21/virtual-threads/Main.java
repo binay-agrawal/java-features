@@ -8,6 +8,10 @@ import java.util.concurrent.Future;
  * workloads that spend much of their time waiting. They are not intended to
  * make CPU-bound work execute faster, and do not replace platform threads for
  * every use case.
+ *
+ * They are especially useful for servers that handle many concurrent
+ * blocking operations, such as waiting for database queries or HTTP calls,
+ * while retaining straightforward thread-per-request code.
  */
 class Main {
     public static void main(String[] args) throws Exception {

@@ -5,6 +5,10 @@
  * A {@code when} guard adds a boolean condition to a pattern. Switch
  * expressions over sealed hierarchies can be checked for exhaustiveness, so
  * the compiler can ensure every permitted subtype is handled.
+ *
+ * This is useful for routing a closed set of messages or evaluating syntax
+ * tree nodes: each case handles a type directly, and adding a new subtype
+ * can surface any switches that need updating.
  */
 class Main {
     /** Sealed hierarchies provide a finite set of alternatives for exhaustiveness checks. */

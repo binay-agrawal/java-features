@@ -10,8 +10,35 @@ class Main {
     /** Sealed hierarchies provide a finite set of alternatives for exhaustiveness checks. */
     sealed interface Shape permits Circle, Rectangle {}
 
-    record Circle(double radius) implements Shape {}
-    record Rectangle(double width, double height) implements Shape {}
+    static final class Circle implements Shape {
+        private final double radius;
+
+        Circle(double radius) {
+            this.radius = radius;
+        }
+
+        double radius() {
+            return radius;
+        }
+    }
+
+    static final class Rectangle implements Shape {
+        private final double width;
+        private final double height;
+
+        Rectangle(double width, double height) {
+            this.width = width;
+            this.height = height;
+        }
+
+        double width() {
+            return width;
+        }
+
+        double height() {
+            return height;
+        }
+    }
 
     static double area(Shape shape) {
         return switch (shape) {

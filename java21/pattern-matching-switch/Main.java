@@ -8,7 +8,7 @@ class Main {
         return switch (shape) {
             case Circle circle -> Math.PI * circle.radius() * circle.radius();
             case Rectangle rectangle when rectangle.width() == rectangle.height()
-                    -> rectangle.width() * rectangle.height();
+                    -> Math.pow(rectangle.width(), 2);
             case Rectangle rectangle -> rectangle.width() * rectangle.height();
         };
     }

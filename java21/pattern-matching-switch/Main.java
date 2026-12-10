@@ -1,18 +1,21 @@
 /**
  * Pattern matching for {@code switch} lets case labels match values by type
  * and bind the matched value to a variable.
- *
+ * <p>
  * A {@code when} guard adds a boolean condition to a pattern. Switch
  * expressions over sealed hierarchies can be checked for exhaustiveness, so
  * the compiler can ensure every permitted subtype is handled.
- *
+ * <p>
  * This is useful for routing a closed set of messages or evaluating syntax
  * tree nodes: each case handles a type directly, and adding a new subtype
  * can surface any switches that need updating.
  */
 class Main {
-    /** Sealed hierarchies provide a finite set of alternatives for exhaustiveness checks. */
-    sealed interface Shape permits Circle, Rectangle {}
+    /**
+     * Sealed hierarchies provide a finite set of alternatives for exhaustiveness checks.
+     */
+    sealed interface Shape permits Circle, Rectangle {
+    }
 
     static final class Circle implements Shape {
         private final double radius;
@@ -48,8 +51,7 @@ class Main {
         return switch (shape) {
             case Circle circle -> Math.PI * circle.radius() * circle.radius();
             // A guard refines a pattern by adding a condition to its match.
-            case Rectangle rectangle when rectangle.width() == rectangle.height()
-                    -> Math.pow(rectangle.width(), 2);
+            case Rectangle rectangle when rectangle.width() == rectangle.height() -> Math.pow(rectangle.width(), 2);
             case Rectangle rectangle -> rectangle.width() * rectangle.height();
         };
     }

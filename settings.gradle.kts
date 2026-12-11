@@ -5,6 +5,8 @@ val examples = mapOf(
     "java17-pattern-matching-instanceof" to "java17/pattern-matching-instanceof",
     "java17-records" to "java17/records",
     "java17-random-generator" to "java17/random-generator",
+    "java17-modularization-library" to "java17/modularization/library",
+    "java17-modularization-app" to "java17/modularization/app",
     "java21-sequenced-collections" to "java21/sequenced-collections",
     "java21-record-patterns" to "java21/record-patterns",
     "java21-pattern-matching-switch" to "java21/pattern-matching-switch",

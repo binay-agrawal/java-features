@@ -8,7 +8,19 @@ plugins {
 
 subprojects {
     apply(plugin = "java")
-    apply(plugin = "application")
+
+    val isModularizationExample = project.name.startsWith("java17-modularization-")
+    val isModularizationLibrary = project.name == "java17-modularization-library"
+    if (!isModularizationLibrary) {
+        apply(plugin = "application")
+    }
+
+    if (project.name == "java17-modularization-app") {
+        dependencies.add(
+            "implementation",
+            project(":java17-modularization-library"),
+        )
+    }
 
     val featureJavaVersion = when {
         project.name.startsWith("java17-") -> 17
@@ -18,7 +30,12 @@ subprojects {
 
     extensions.configure<SourceSetContainer> {
         named("main") {
-            java.setSrcDirs(listOf(project.projectDir))
+            val sourceDirectory = if (isModularizationExample) {
+                project.file("src/main/java")
+            } else {
+                project.projectDir
+            }
+            java.setSrcDirs(listOf(sourceDirectory))
         }
     }
 
@@ -27,7 +44,15 @@ subprojects {
         options.encoding = "UTF-8"
     }
 
-    extensions.configure<JavaApplication> {
-        mainClass.set("Main")
+    if (!isModularizationLibrary) {
+        extensions.configure<JavaApplication> {
+            mainClass.set(
+                if (project.name == "java17-modularization-app") {
+                    "com.example.app.Main"
+                } else {
+                    "Main"
+                },
+            )
+        }
     }
 }

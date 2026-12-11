@@ -9,6 +9,7 @@ Gradle Wrapper with JDK 17 or newer:
 .\gradlew.bat :java17-pattern-matching-instanceof:run
 .\gradlew.bat :java17-records:run
 .\gradlew.bat :java17-random-generator:run
+.\gradlew.bat :java17-modularization-app:run
 ```
 
 Each task builds and runs only its own example.

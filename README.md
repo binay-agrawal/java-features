@@ -1,8 +1,9 @@
 # Java Features
 
 Small, standalone examples of features introduced in Java 17, Java 21, and
-Java 25. Each feature lives in its own directory and is an independent Gradle
-application, so you can run it without building the other examples.
+Java 25. Each feature lives in its own directory and can be run without
+building the other examples. The JPMS sample uses a separate app and library
+module to demonstrate module dependencies and encapsulation.
 
 ## Requirements
 
@@ -48,6 +49,7 @@ See [Java 17 examples](java17/README.md) for run commands and feature notes.
 | Pattern Matching for `instanceof` | `:java17-pattern-matching-instanceof:run` - [guide](java17/pattern-matching-instanceof/README.md) |
 | Records | `:java17-records:run` - [guide](java17/records/README.md) |
 | Random Generator API | `:java17-random-generator:run` - [guide](java17/random-generator/README.md) |
+| Java Platform Module System (JPMS) | `:java17-modularization-app:run` - [guide](java17/modularization/README.md) |
 
 ### Java 21
 

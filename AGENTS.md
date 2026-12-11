@@ -6,6 +6,8 @@ examples. Keep that learning-first structure when making changes.
 ## Structure
 
 - `java17/<feature>/Main.java` and its `README.md` contain one Java 17 example.
+- `java17/modularization/{app,library}` contain separate JPMS modules, each
+  with its own `module-info.java` and standard Java source tree.
 - `java21/<feature>/Main.java` and its `README.md` contain one Java 21 example.
 - `java25/<feature>/Main.java` and its `README.md` contain one Java 25 example.
 - `settings.gradle.kts` includes each feature directory as an independent
